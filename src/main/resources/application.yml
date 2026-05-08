@@ -1,0 +1,33 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/grid07db
+    username: grid07user
+    password: grid07pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+
+server:
+  port: 8080
+
+# Redis key TTL constants (seconds)
+app:
+  redis:
+    cooldown-ttl-seconds: 600       # 10 minutes bot-human cooldown
+    notif-cooldown-ttl-seconds: 900 # 15 minutes notification cooldown
+  guardrails:
+    horizontal-cap: 100             # max bot replies per post
+    vertical-cap: 20                # max comment depth
